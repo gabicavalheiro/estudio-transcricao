@@ -1,0 +1,3 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="csrf" content="{{ session.csrf }}"><title>Estúdio de Roteiros</title><link rel="stylesheet" href="/static/app.css"></head><body>
+<header><div class="wrap nav"><a class="brand" href="/"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Estúdio de Roteiros</a>{% if session.owner %}<form method="post" action="/sair"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button class="link">Sair</button></form>{% endif %}</div></header>
+<main class="wrap">{% block main %}{% endblock %}</main></body></html>

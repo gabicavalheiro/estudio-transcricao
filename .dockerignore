@@ -1,0 +1,10 @@
+*
+!requirements.txt
+!*.py
+!static/
+!static/**
+!templates/
+!templates/**
+
+!revisados/
+!revisados/**

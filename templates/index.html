@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block main %}
+<div class="intro"><p class="eyebrow">PRODUÇÃO DE AULAS</p><h1>Estúdio de produção</h1><p>Transforme seus vídeos em transcrições e roteiros de vendas pelo WhatsApp.</p></div>
+<div class="layout"><section class="card"><h2>Novo lote</h2><form id="send">
+<div class="drop" id="drop"><span class="upload-icon" aria-hidden="true">↑</span><h3>Arraste os arquivos para cá</h3><p>Vídeos, áudios, ZIPs ou transcrições TXT</p><button type="button" id="choose" class="secondary">Escolher arquivos</button><input id="files" type="file" multiple accept="{{accept}}" hidden></div>
+<ul id="selection"></ul><p class="muted small">Até {{limit}} MB por lote. A estrutura de pastas dos ZIPs é preservada.</p>
+<div class="fields"><label>Transcrição<select name="modelo"><option value="tiny">Rápida</option><option value="base">Equilibrada</option><option value="small">Maior precisão</option></select></label><label>Idioma do áudio<select name="idioma"><option value="pt">Português</option><option value="auto">Detectar idioma</option></select></label></div>
+<label class="toggle"><input type="checkbox" name="roteiro" checked value="1"><span>Gerar roteiro de WhatsApp por vídeo</span></label>
+<p id="err" role="alert" class="error"></p><button id="submit" class="primary" disabled>Enviar e iniciar lote</button></form></section>
+<aside class="card"><h2>Seus lotes</h2><p class="muted small">Resultados disponíveis por 24 horas neste navegador.</p><div id="jobs"></div><p id="refresh" role="status"></p></aside></div>
+<script src="/static/app.js" defer></script>{% endblock %}

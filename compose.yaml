@@ -1,0 +1,32 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    init: true
+    environment:
+      APP_PASSWORD: ${APP_PASSWORD:?Defina a senha no arquivo .env}
+      HTTPS_ONLY: "1"
+      UPLOAD_MB: ${UPLOAD_MB:-1024}
+    volumes:
+      - dados:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz',timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  proxy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN:?Defina o dominio no arquivo .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificados:/data
+      - configuracao:/config
+    depends_on: [app]
+volumes:
+  dados:
+  certificados:
+  configuracao:
+

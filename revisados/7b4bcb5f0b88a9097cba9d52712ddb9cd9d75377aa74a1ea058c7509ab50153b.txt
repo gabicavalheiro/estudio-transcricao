@@ -1,0 +1,37 @@
+Módulo 1 — Vendas pelo WhatsApp
+Aula 1.1 — Como responder a um pedido de orçamento usando uma mensagem salva
+
+Objetivo da aula
+Adaptar uma resposta pronta ao que o cliente já escolheu e pedir a informação que falta para preparar o orçamento.
+
+[Câmera no instrutor]
+
+A cliente acabou de escrever: “Gostei da segunda opção. Quanto ficam três unidades com entrega?” Você abre a resposta salva de orçamento e encontra esta pergunta: “Por qual opção você se interessou?”
+
+Se você mandar isso, ela vai ter que dizer “a segunda” outra vez. E continua sem saber quanto vai pagar. É aqui que vale conhecer a lógica de um script. Aquela pergunta existe para descobrir o que a pessoa quer comprar. Nesta conversa, ela já cumpriu o papel dela antes mesmo de você perguntar.
+
+[Na tela do WhatsApp — simulação. Mostrar a mensagem da cliente e, abaixo, o modelo ainda em rascunho.]
+
+Cliente: Gostei da segunda opção. Quanto ficam três unidades com entrega?
+Resposta salva: Oi, [nome]! Por qual opção você se interessou? [Conferir o frete antes de passar o total.]
+
+[Instrutor]
+
+Vamos montar a resposta juntos. Ela já escolheu a opção e informou a quantidade. Para calcular a entrega, ainda falta saber o CEP. Então eu aproveito a saudação do modelo, uso o nome da cliente e faço uma pergunta que aproxima a conversa do orçamento.
+
+[Na tela, substituir o rascunho pela mensagem que será enviada.]
+
+Vendedor: Oi, Ana! Vou calcular o total das três unidades da segunda opção. Qual é o CEP da entrega para eu incluir o frete?
+
+[Instrutor]
+
+Agora a Ana sabe que eu entendi o pedido e consegue me responder com uma informação só. Repare também no que saiu do rascunho. Troquei “[nome]” por “Ana” e apaguei o lembrete sobre o frete. A conferência continua sendo minha responsabilidade. A cliente só precisa receber a pergunta sobre o CEP.
+
+Antes de enviar uma resposta salva, releia a última mensagem do cliente. Qual era a função da pergunta do modelo? O cliente já respondeu? O que ainda falta saber para atendê-lo? É assim que você ganha agilidade sem fazer a conversa voltar ao começo.
+
+[Prática]
+
+Abra uma conversa recente em que alguém pediu um orçamento. Escolha a resposta salva que você usaria e edite uma cópia em rascunho. Confira se ela reconhece o que a pessoa já decidiu, pede apenas a informação que falta e está livre de campos em aberto e lembretes internos. Leia em voz alta. Se parece uma resposta que você daria àquela pessoa, está pronta para enviar.
+
+[Nota de produção — fora da gravação]
+A transcrição apresenta os scripts como apoio, explica a importância de entender a finalidade das perguntas e termina com a revisão dos campos e das observações antes do envio. O pedido de três unidades e o cálculo do frete são uma simulação criada para demonstrar essa sequência.
