@@ -1,0 +1,68 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run build:pro",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/studio.mjs": {
+      "includeFiles": "templates/**",
+      "maxDuration": 60
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/api/studio?rota=inicio"
+    },
+    {
+      "source": "/entrar",
+      "destination": "/api/studio?rota=entrar"
+    },
+    {
+      "source": "/sair",
+      "destination": "/api/studio?rota=sair"
+    },
+    {
+      "source": "/healthz",
+      "destination": "/api/studio?rota=healthz"
+    },
+    {
+      "source": "/api/lotes",
+      "destination": "/api/studio?rota=lotes"
+    },
+    {
+      "source": "/api/preparar",
+      "destination": "/api/studio?rota=preparar"
+    },
+    {
+      "source": "/api/enfileirar",
+      "destination": "/api/studio?rota=enfileirar"
+    },
+    {
+      "source": "/api/lotes/:id/cancelar",
+      "destination": "/api/studio?rota=cancelar&id=:id"
+    },
+    {
+      "source": "/lotes/:id/baixar",
+      "destination": "/api/studio?rota=baixar&id=:id"
+    }
+  ],
+  "daemons": {
+    "roteirista": {
+      "root": ".",
+      "entrypoint": "Dockerfile",
+      "command": [
+        "node",
+        "cloud/worker.mjs"
+      ],
+      "instances": {
+        "iad1": 1
+      },
+      "resources": {
+        "requests": {
+          "memory": "8Gi"
+        }
+      }
+    }
+  }
+}

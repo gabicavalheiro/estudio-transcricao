@@ -8,3 +8,7 @@
 
 !revisados/
 !revisados/**
+!cloud/
+!cloud/**
+!package.json
+!package-lock.json

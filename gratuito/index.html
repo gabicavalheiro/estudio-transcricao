@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Estúdio de Roteiros</title><link rel="stylesheet" href="./app.css"></head>
+<body><header><div class="wrap nav"><a class="brand" href="./"><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span>Estúdio de Roteiros</a></div></header>
+<main class="wrap"><div class="intro"><h1>Do vídeo ao roteiro de vendas</h1><p>Transforme suas aulas em transcrições, resumos e roteiros para vender pelo WhatsApp.</p></div>
+<div class="layout"><section class="card"><h2>Novo lote</h2>
+<div class="drop" id="drop"><h3>Arraste seus arquivos para cá</h3><p>Vídeos, áudios, transcrições TXT ou um ZIP organizado em pastas.</p><button class="secondary" id="choose">Escolher arquivos</button><input type="file" hidden id="files" multiple></div>
+<ul id="selection"></ul>
+<div class="fields"><label>Transcrição<select id="model"><option value="tiny">Rápida</option><option value="base">Equilibrada</option></select></label><label>Idioma da aula<select id="lang"><option value="portuguese">Português</option><option value="">Detectar idioma</option></select></label></div>
+<label class="toggle"><input id="scripts" type="checkbox" checked>Gerar roteiro de vendas pelo WhatsApp</label><p class="muted small">O processamento acontece neste computador. Mantenha a aba aberta. No primeiro uso, o navegador baixa os modelos selecionados. O roteirista ocupa cerca de 1,1 GB.</p>
+<button class="primary" id="start" disabled>Iniciar lote</button><button id="cancel" class="secondary" hidden>Cancelar</button><p id="status" role="status" aria-live="polite"></p></section>
+<section class="card"><h2>Resultados neste navegador</h2><p class="muted small">Baixe o ZIP para guardar uma cópia dos textos.</p><div id="history"></div></section></div></main><script type="module" src="./app.js"></script></body></html>

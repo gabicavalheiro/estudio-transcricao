@@ -1,4 +1,6 @@
-# Publicar o Estúdio de Roteiros
+# Publicar em servidor Linux com Docker
+
+Para hospedagem gratuita do site estático, use o [README](README.md). Este guia cobre a opção de processamento em um servidor Docker próprio.
 
 Aplicação web de uso interno para uma equipe. O visitante entra com a senha do estúdio, seleciona vários vídeos, áudios, ZIPs ou transcrições TXT e acompanha o lote pelo navegador. A opção de gerar uma aula de vendas pelo WhatsApp vem marcada. O processamento acontece no servidor. O ZIP final reúne os textos e preserva as subpastas das mídias arquivadas.
 
@@ -41,4 +43,3 @@ Escolha um domínio ou subdomínio, por exemplo `estudio.suaempresa.com.br`. Apo
 ## Usar outra hospedagem Docker
 
 O `Dockerfile` também funciona como serviço único atrás do HTTPS fornecido pelo provedor. Configure `APP_PASSWORD`, monte um disco persistente em `/data` com permissão de escrita para o UID 10001 e direcione o tráfego para `PORT` (padrão 8000). Mantenha o processo ativo durante os lotes. Hospedagem apenas de arquivos estáticos não executa o processamento Python.
-

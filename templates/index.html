@@ -7,4 +7,4 @@
 <label class="toggle"><input type="checkbox" name="roteiro" checked value="1"><span>Gerar roteiro de WhatsApp por vídeo</span></label>
 <p id="err" role="alert" class="error"></p><button id="submit" class="primary" disabled>Enviar e iniciar lote</button></form></section>
 <aside class="card"><h2>Seus lotes</h2><p class="muted small">Resultados disponíveis por 24 horas neste navegador.</p><div id="jobs"></div><p id="refresh" role="status"></p></aside></div>
-<script src="/static/app.js" defer></script>{% endblock %}
+{% if cloud %}<script src="/static/upload.js" defer></script>{% endif %}<script src="/static/app.js" defer></script>{% endblock %}

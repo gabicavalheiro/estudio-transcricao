@@ -37,7 +37,7 @@ $('send').onsubmit=async e=>{
   e.preventDefault();if(uploading||!selected.size)return;
   const data=new FormData(e.target);for(const f of selected.values())data.append('arquivos',f);
   uploading=true;showSelection();$('err').textContent='';$('submit').textContent='Enviando…';
-  try{await upload(data);selected.clear();await refresh()}catch(err){$('err').textContent=err.message}
+  try{await (window.enviarLote ? window.enviarLote(data,token) : upload(data));selected.clear();await refresh()}catch(err){$('err').textContent=err.message}
   finally{uploading=false;$('submit').textContent='Enviar e iniciar lote';showSelection()}
 };
 const states={fila:'Na fila',processando:'Em processamento',pronto:'Concluído',parcial:'Concluído com avisos',falhou:'Falha',cancelado:'Cancelado'};
@@ -74,5 +74,4 @@ async function refresh(){
     area.replaceChildren(frag);$('refresh').textContent='';
   }catch{$('refresh').textContent='Não foi possível atualizar a fila. Tentando novamente…'}
 }
-async function poll(){await refresh();setTimeout(poll,2500)}poll();
-
+async function poll(){await refresh();setTimeout(poll,window.enviarLote ? 15000 : 2500)}poll();

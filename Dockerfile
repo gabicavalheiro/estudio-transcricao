@@ -1,3 +1,8 @@
+FROM node:24-bookworm-slim AS node_worker
+WORKDIR /service
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev --no-audit --no-fund
+
 FROM python:3.12-slim-bookworm AS build
 RUN apt-get update && apt-get install -y --no-install-recommends build-essential cmake ninja-build git && rm -rf /var/lib/apt/lists/*
 WORKDIR /build
@@ -11,6 +16,9 @@ COPY --from=build /wheels /wheels
 COPY requirements.txt /tmp/requirements.txt
 RUN pip install --no-index --find-links=/wheels -r /tmp/requirements.txt && rm -rf /wheels
 WORKDIR /app
+COPY --from=node_worker /usr/local/bin/node /usr/local/bin/node
+COPY --from=node_worker /service/node_modules ./node_modules
+COPY --chown=app:app cloud/ cloud/
 COPY --chown=app:app *.py ./
 COPY --chown=app:app revisados/ revisados/
 COPY --chown=app:app templates/ templates/
@@ -20,4 +28,3 @@ ENV HOST=0.0.0.0 PORT=8000 DATA_DIR=/data HF_HOME=/data/modelos PYTHONUNBUFFERED
 USER app
 EXPOSE 8000
 CMD ["python", "server.py"]
-

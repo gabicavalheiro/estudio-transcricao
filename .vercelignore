@@ -1,0 +1,12 @@
+api/
+cloud/
+tests/
+Dockerfile
+*.py
+templates/
+compose.yaml
+Caddyfile
+requirements.txt
+.env*
+node_modules/
+dist/
