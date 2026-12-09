@@ -8,7 +8,7 @@
   "scripts": {
     "build": "node gratuito/build.mjs",
     "build:pro": "node cloud/build.mjs",
-    "test": "node --test tests/transcricao.test.mjs"
+    "test": "node --test tests/transcricao.test.mjs tests/roteiro.test.mjs"
   },
   "dependencies": {
     "@ffmpeg/core": "0.12.10",

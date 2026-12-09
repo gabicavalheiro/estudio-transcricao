@@ -50,3 +50,21 @@ export function limparTranscricao(texto) {
     .replace(/([.!?])\1{2,}/g, '$1')
     .trim();
 }
+
+export function analisarRoteiro(texto) {
+  const rotulos = { 'TÍTULO':'title', 'TITULO':'title', 'OBJETIVO':'objective', 'INSTRUTOR':'intro',
+    'CLIENTE':'customer', 'VENDEDOR':'seller', 'COMENTÁRIO':'close', 'COMENTARIO':'close',
+    'PRÁTICA':'task', 'PRATICA':'task' };
+  const partes = {};
+  let atual = null;
+  for (const linha of String(texto || '').split(/\r?\n/)) {
+    const m = linha.match(/^\s*[#*\-\s]*(TÍTULO|TITULO|OBJETIVO|INSTRUTOR|CLIENTE|VENDEDOR|COMENTÁRIO|COMENTARIO|PRÁTICA|PRATICA)\s*:\s*(.*)$/i);
+    if (m) { atual = rotulos[m[1].toUpperCase()]; partes[atual] = m[2]; }
+    else if (atual && linha.trim()) partes[atual] += ' ' + linha.trim();
+  }
+  for (const chave of Object.keys(partes)) {
+    partes[chave] = partes[chave].replace(/\s+/g, ' ').replace(/^[“"]|[”"]$/g, '').trim();
+  }
+  const obrigatorias = ['title','objective','intro','customer','seller','close','task'];
+  return obrigatorias.every(chave => partes[chave]) ? partes : null;
+}

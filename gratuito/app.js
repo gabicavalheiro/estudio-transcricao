@@ -1,7 +1,7 @@
 import {accept,percorrer,zipTextos} from './arquivos.js';
 import {resumo,Roteirista} from './roteiro.js';
 const el=id=>document.getElementById(id), selected=new Map(), records=new Map();
-let active, worker, db;
+let active, worker, db, editor;
 function element(tag,text){const n=document.createElement(tag);n.textContent=text;return n;}
 function status(text){el('status').textContent=text;}
 async function openDatabase(){
@@ -82,7 +82,7 @@ el('start').onclick=async()=>{
   const row={id:crypto.randomUUID(),time:Date.now(),name:files[0].name+(files.length>1?' e mais '+(files.length-1):''),state:'Em andamento',errors:[],output:{}};
   active={id:row.id,controller};selection();
   const model=el('model').value,lang=el('lang').value,scripts=el('scripts').checked,todo=[];
-  const editor=new Roteirista();
+  editor ||= new Roteirista();
   try{
     await save(row);
     await percorrer(files,async(base,file,path)=>{
@@ -107,7 +107,7 @@ el('start').onclick=async()=>{
     row.state=row.errors.length?'Concluído com avisos':'Concluído';
   }catch(e){row.state=signal.aborted?'Cancelado':'Interrompido';if(!signal.aborted)row.errors.push(e.message);}
   finally{
-    releaseAudio();await editor.fechar().catch(()=>{});active=null;
+    releaseAudio();if(signal.aborted){await editor?.fechar().catch(()=>{});editor=null;}active=null;
     await save(row);selection();status(row.state+'. '+Object.keys(row.output).length+' textos disponíveis.');
   }
 };
