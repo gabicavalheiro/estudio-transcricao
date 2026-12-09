@@ -28,7 +28,7 @@ for(const [pkg,file,name] of [
   ['mediabunny','LICENSE','mediabunny'],['@zip.js/zip.js','LICENSE','zip-js']
 ])await copyFile('node_modules/'+pkg+'/'+file,out+'/licencas/'+name+'.txt');
 await writeFile(out+'/licencas/fontes.txt',[
-  'Modelos baixados pelo navegador: https://huggingface.co/Xenova/whisper-tiny e https://huggingface.co/Xenova/whisper-base',
+  'Modelos baixados pelo navegador: https://huggingface.co/Xenova/whisper-tiny, https://huggingface.co/Xenova/whisper-base e https://huggingface.co/Xenova/whisper-small',
   'Qwen2.5-1.5B-Instruct-GGUF: https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF',
   'ONNX Runtime: https://github.com/microsoft/onnxruntime',
   'llama.cpp: https://github.com/ggml-org/llama.cpp',

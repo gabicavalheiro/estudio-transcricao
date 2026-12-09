@@ -208,6 +208,7 @@ def process_archives(
                 progress(offset)
                 segments, details = model.transcribe(samples, language=selected_language,
                     beam_size=1 if model_name == "tiny" else 5, vad_filter=True,
+                    condition_on_previous_text=False, no_repeat_ngram_size=3,
                     **({"batch_size": 4} if model_name == "tiny" else {}))
                 for segment in segments:
                     if stop.is_set():

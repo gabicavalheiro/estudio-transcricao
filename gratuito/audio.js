@@ -1,11 +1,12 @@
 import {Input,ALL_FORMATS,BlobSource,AudioSampleSink} from 'mediabunny';
 import {env,pipeline} from './runtime/transformers.min.js';
 import {audioCompativel} from './compat.js';
+import {limparTranscricao} from './texto.js';
 env.allowLocalModels=false;
 env.backends.onnx.wasm.wasmPaths=new URL('./runtime/',self.location.href).href;
 env.backends.onnx.wasm.numThreads=1;
 env.backends.onnx.wasm.proxy=false;
-const versions={tiny:'5332fcc35e32a33b86612b9a57a89be7906102b1',base:'64da57285918e20ea79ea5c88eed7197933abaa8'};
+const versions={tiny:'5332fcc35e32a33b86612b9a57a89be7906102b1',base:'64da57285918e20ea79ea5c88eed7197933abaa8',small:undefined};
 let whisper, lastUpdate=0;
 const status=text=>self.postMessage({status:text});
 async function* audioNativo(file){
@@ -32,7 +33,9 @@ async function* audioNativo(file){
     if(pos)yield pcm.subarray(0,pos);
   }finally{input.dispose();}
 }
-async function transcribe({file,model,lang}){
+async function transcribe({file,model='base',lang='portuguese'}){
+  if(!(model in versions))model='base';
+  if(!lang)lang='portuguese';
   let phrases=[],elapsed=0,pending=new Float32Array(0);
   async function decode(pcm){
     if(!pcm.some(value=>Math.abs(value)>0.00005)){elapsed+=pcm.length/16000;return;}
@@ -42,8 +45,12 @@ async function transcribe({file,model,lang}){
         progress_callback:e=>{if(e.status==='progress'&&Date.now()-lastUpdate>600){lastUpdate=Date.now();status('Baixando '+e.file+' · '+Math.round(e.progress||0)+'%');}}});
     }
     status('Transcrevendo · '+Math.floor(elapsed/60)+'min '+Math.floor(elapsed%60)+'s…');
-    const out=await whisper(pcm,{...(lang?{language:lang}:{}),task:'transcribe',return_timestamps:false,do_sample:false});
-    if(out.text?.trim())phrases.push(out.text.trim());
+    const segundos=pcm.length/16000;
+    const out=await whisper(pcm,{language:lang,task:'transcribe',return_timestamps:false,do_sample:false,
+      num_beams:model==='tiny'?1:3,no_repeat_ngram_size:3,
+      max_new_tokens:Math.min(448,Math.max(64,Math.ceil(segundos*8)))});
+    const frase=limparTranscricao(out.text);
+    if(frase)phrases.push(frase);
     elapsed+=pcm.length/16000;
   }
   // Escolhe um intervalo de baixa energia perto da fronteira, para poupar palavras no corte.

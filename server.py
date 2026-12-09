@@ -139,7 +139,7 @@ def create():
         uploads = request.files.getlist("arquivos")
         if not 1 <= len(uploads) <= 100:
             raise ValueError("Selecione de 1 a 100 arquivos.")
-        model = request.form.get("modelo", "tiny")
+        model = request.form.get("modelo", "base")
         if model not in {"tiny","base","small"}:
             raise ValueError("Modelo de transcrição inválido.")
         scripts = request.form.get("roteiro") == "1"
